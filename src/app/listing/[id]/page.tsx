@@ -1,21 +1,43 @@
+
+"use client";
+
+import React, { useState } from 'react';
 import Image from 'next/image';
-import { parkingSpaces } from '@/lib/placeholder-data';
 import { notFound } from 'next/navigation';
+
+import { parkingSpaces } from '@/lib/placeholder-data';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Separator } from '@/components/ui/separator';
 import { CheckCircle, DollarSign, Maximize, MapPin, Zap, CalendarDays } from 'lucide-react';
-import React from 'react';
+import { useToast } from "@/hooks/use-toast"
 
-export default function ListingDetailPage({ params: paramsProp }: { params: { id: string } }) {
-  const params = React.use(paramsProp);
+export default function ListingDetailPage({ params }: { params: { id: string } }) {
+  const { toast } = useToast();
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  
   const space = parkingSpaces.find(p => p.id === params.id);
 
   if (!space) {
     notFound();
   }
+
+  const handleReserve = () => {
+    if (date) {
+      toast({
+        title: "Space Reserved!",
+        description: `Your parking at ${space.address} has been booked for ${date.toLocaleDateString()}.`,
+      });
+    } else {
+      toast({
+        title: "Please select a date",
+        description: "You must select a date before reserving a space.",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <div className="container mx-auto py-8">
@@ -65,6 +87,8 @@ export default function ListingDetailPage({ params: paramsProp }: { params: { id
               <div className="flex items-center justify-center">
                   <Calendar
                     mode="single"
+                    selected={date}
+                    onSelect={setDate}
                     className="rounded-md border"
                   />
               </div>
@@ -85,7 +109,7 @@ export default function ListingDetailPage({ params: paramsProp }: { params: { id
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full">
+              <Button className="w-full" onClick={handleReserve}>
                 <CalendarDays className="mr-2 h-4 w-4"/>
                 Reserve Now
               </Button>
