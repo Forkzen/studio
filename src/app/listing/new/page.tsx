@@ -20,7 +20,7 @@ export default function NewListingPage() {
         <CardHeader>
           <CardTitle className="text-3xl">Create a New Listing</CardTitle>
           <CardDescription>
-            Fill out the form below to list your parking space on Skrache.
+            Fill out the form below to list your parking space on Pako.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">

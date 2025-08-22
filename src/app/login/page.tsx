@@ -13,7 +13,7 @@ export default function LoginPage() {
           <div className="flex justify-center mb-4">
             <Car className="h-10 w-10 text-primary" />
           </div>
-          <CardTitle className="text-2xl text-center">Login to Skrache</CardTitle>
+          <CardTitle className="text-2xl text-center">Login to Pako</CardTitle>
           <CardDescription className="text-center">
             Enter your email below to login to your account
           </CardDescription>

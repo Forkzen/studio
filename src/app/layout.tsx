@@ -5,7 +5,7 @@ import { Header } from '@/components/header';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'Skrache - AI-Powered Parking Finder',
+  title: 'Pako - AI-Powered Parking Finder',
   description: 'Find the perfect parking spot with AI. Real-time availability, bookings, and more.',
 };
 

@@ -22,7 +22,7 @@ export function ParkingMap({ spaces, selectedSpace, onSelectSpace }: ParkingMapP
       <Map
         center={selectedSpace?.position || defaultCenter}
         zoom={selectedSpace ? 15 : 13}
-        mapId="skrache_map"
+        mapId="pako_map"
         disableDefaultUI={true}
         gestureHandling={'greedy'}
         className='transition-all duration-500'

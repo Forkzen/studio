@@ -25,7 +25,7 @@ export function Header() {
             <SheetContent side="left" className="w-[240px]">
               <Link href="/" className="mr-6 flex items-center space-x-2 mb-6">
                 <Car className="h-6 w-6 text-primary" />
-                <span className="font-bold">Skrache</span>
+                <span className="font-bold">Pako</span>
               </Link>
               <nav className="flex flex-col space-y-4">
                 {navLinks.map(link => (
@@ -43,7 +43,7 @@ export function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Car className="h-6 w-6 text-primary" />
             <span className="hidden font-bold sm:inline-block">
-              Skrache
+              Pako
             </span>
           </Link>
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
