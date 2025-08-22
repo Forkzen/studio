@@ -59,7 +59,7 @@ export function Header() {
           </nav>
         </div>
         
-        <div className="flex flex-1 items-center justify-end space-x-2 -mr-4">
+        <div className="flex flex-1 items-center justify-end space-x-2 -mr-6">
           <ThemeToggle />
           <Button variant="ghost" asChild>
             <Link href="/login">Log in</Link>
