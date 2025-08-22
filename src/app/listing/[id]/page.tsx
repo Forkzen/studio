@@ -14,9 +14,10 @@ import { Separator } from '@/components/ui/separator';
 import { CheckCircle, DollarSign, Maximize, MapPin, Zap, CalendarDays } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast"
 
-export default function ListingDetailPage({ params }: { params: { id: string } }) {
+export default function ListingDetailPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
   const { toast } = useToast();
   const [date, setDate] = useState<Date | undefined>(new Date());
+  const params = React.use(paramsPromise);
   
   const space = parkingSpaces.find(p => p.id === params.id);
 
