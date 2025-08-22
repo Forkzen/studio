@@ -1,7 +1,8 @@
 "use client";
 
 import React from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -49,7 +50,7 @@ function SubmitButton() {
 }
 
 export function AiParkingLocator() {
-  const [state, formAction] = useFormState(suggestParkingLocations, null);
+  const [state, formAction] = useActionState(suggestParkingLocations, null);
 
   const form = useForm<FormSchema>({
     resolver: zodResolver(formSchema),
