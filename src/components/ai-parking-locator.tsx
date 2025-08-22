@@ -70,7 +70,7 @@ export function AiParkingLocator() {
     <div className="p-4 border-b">
       <h2 className="text-lg font-semibold mb-2 flex items-center">
         <Sparkles className="h-5 w-5 mr-2 text-primary" />
-        AI Parking Locator
+        Your Friendly Parking Finder
       </h2>
       <Form {...form}>
         <form action={onAction} className="space-y-4">
