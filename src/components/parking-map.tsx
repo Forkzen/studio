@@ -34,9 +34,9 @@ export function ParkingMap({ spaces, selectedSpace, onSelectSpace }: ParkingMapP
             onClick={() => onSelectSpace(space)}
           >
             <Pin
-              background={selectedSpace?.id === space.id ? 'hsl(var(--primary))' : 'hsl(var(--accent))'}
-              borderColor={selectedSpace?.id === space.id ? 'hsl(var(--primary-foreground))' : 'hsl(var(--accent-foreground))'}
-              glyphColor={selectedSpace?.id === space.id ? 'hsl(var(--primary-foreground))' : 'hsl(var(--accent-foreground))'}
+              background={'hsl(var(--primary))'}
+              borderColor={'hsl(var(--primary-foreground))'}
+              glyphColor={'hsl(var(--primary-foreground))'}
             />
           </AdvancedMarker>
         ))}
