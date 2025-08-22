@@ -24,15 +24,16 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                     <SidebarMenu>
                         {navItems.map((item) => (
                         <SidebarMenuItem key={item.href}>
-                            <Link href={item.href} passHref legacyBehavior>
-                                <SidebarMenuButton
-                                    isActive={pathname === item.href}
-                                    tooltip={{ children: item.label, side: "right", align: "center" }}
-                                >
+                            <SidebarMenuButton
+                                asChild
+                                isActive={pathname === item.href}
+                                tooltip={{ children: item.label, side: "right", align: "center" }}
+                            >
+                                <Link href={item.href}>
                                     <item.icon className="h-4 w-4" />
                                     <span>{item.label}</span>
-                                </SidebarMenuButton>
-                            </Link>
+                                </Link>
+                            </SidebarMenuButton>
                         </SidebarMenuItem>
                         ))}
                     </SidebarMenu>
@@ -40,12 +41,12 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                 <div>
                   <SidebarMenu>
                     <SidebarMenuItem>
-                      <Link href="/listing/new" passHref legacyBehavior>
-                        <Button className="w-full justify-start gap-2 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2">
-                          <PlusCircle className="h-4 w-4"/>
-                          <span className="group-data-[collapsible=icon]:hidden">New Listing</span>
+                        <Button asChild className="w-full justify-start gap-2 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2">
+                          <Link href="/listing/new">
+                            <PlusCircle className="h-4 w-4"/>
+                            <span className="group-data-[collapsible=icon]:hidden">New Listing</span>
+                          </Link>
                         </Button>
-                      </Link>
                     </SidebarMenuItem>
                   </SidebarMenu>
                 </div>
