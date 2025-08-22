@@ -2,12 +2,11 @@
 
 import React from 'react';
 import { useFormStatus } from 'react-dom';
-import { useActionState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 
-import { suggestParkingLocations } from '@/ai/flows/ai-parking-locator';
+import { suggestParkingLocations, type SuggestParkingLocationsOutput } from '@/ai/flows/ai-parking-locator';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -29,6 +28,12 @@ const formSchema = z.object({
 });
 
 type FormSchema = z.infer<typeof formSchema>;
+export type AiParkingState = SuggestParkingLocationsOutput | null;
+
+interface AiParkingLocatorProps {
+    suggestions: AiParkingState;
+    onSuggestions: (suggestions: AiParkingState) => void;
+}
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -49,9 +54,7 @@ function SubmitButton() {
   );
 }
 
-export function AiParkingLocator() {
-  const [state, formAction] = useActionState(suggestParkingLocations, null);
-
+export function AiParkingLocator({ suggestions, onSuggestions }: AiParkingLocatorProps) {
   const form = useForm<FormSchema>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -61,9 +64,9 @@ export function AiParkingLocator() {
     },
   });
   
-  const onAction = (formData: FormData) => {
-    const data = Object.fromEntries(formData.entries());
-    formAction(data as FormSchema);
+  const onAction = async (data: FormSchema) => {
+    const result = await suggestParkingLocations(data);
+    onSuggestions(result);
   };
 
   return (
@@ -73,7 +76,7 @@ export function AiParkingLocator() {
         AI Parking Locator
       </h2>
       <Form {...form}>
-        <form action={onAction} className="space-y-4">
+        <form action={() => form.handleSubmit(onAction)()} className="space-y-4">
           <FormField
             control={form.control}
             name="location"
@@ -120,7 +123,7 @@ export function AiParkingLocator() {
         </form>
       </Form>
 
-      {state && (
+      {suggestions && (
         <Card className="mt-4 bg-secondary">
           <CardHeader>
             <CardTitle className="text-base flex items-center">
@@ -132,14 +135,14 @@ export function AiParkingLocator() {
             <div>
               <h4 className="font-semibold mb-1">Recommended Spots:</h4>
               <ul className="list-disc list-inside text-muted-foreground">
-                {state.parkingSuggestions.map((suggestion, index) => (
+                {suggestions.parkingSuggestions.map((suggestion, index) => (
                   <li key={index}>{suggestion}</li>
                 ))}
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-1">Reasoning:</h4>
-              <p className="text-muted-foreground">{state.reasoning}</p>
+              <p className="text-muted-foreground">{suggestions.reasoning}</p>
             </div>
           </CardContent>
         </Card>

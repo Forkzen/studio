@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { APIProvider } from '@vis.gl/react-google-maps';
 
-import { AiParkingLocator } from '@/components/ai-parking-locator';
+import { AiParkingLocator, type AiParkingState } from '@/components/ai-parking-locator';
 import { ParkingMap } from '@/components/parking-map';
 import { parkingSpaces as initialParkingSpaces } from '@/lib/placeholder-data';
 import type { ParkingSpace } from '@/lib/types';
@@ -14,6 +14,7 @@ import { ParkingAnimation } from '@/components/parking-animation';
 export default function Home() {
   const [parkingSpaces] = useState<ParkingSpace[]>(initialParkingSpaces);
   const [selectedSpace, setSelectedSpace] = useState<ParkingSpace | null>(null);
+  const [aiSuggestions, setAiSuggestions] = useState<AiParkingState>(null);
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
@@ -37,7 +38,7 @@ export default function Home() {
       <ResizablePanelGroup direction="horizontal" className="w-full h-[calc(100vh-3.5rem)]">
         <ResizablePanel defaultSize={30} minSize={25} maxSize={40}>
           <div className="flex flex-col h-full">
-            <AiParkingLocator />
+            <AiParkingLocator onSuggestions={setAiSuggestions} suggestions={aiSuggestions} />
             <ParkingList
               spaces={parkingSpaces}
               onSelectSpace={(space) => setSelectedSpace(space)}
