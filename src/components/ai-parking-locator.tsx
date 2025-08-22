@@ -20,7 +20,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lightbulb, Loader2, Sparkles } from 'lucide-react';
-import { ScrollArea } from './ui/scroll-area';
 
 const formSchema = z.object({
   location: z.string().min(2, { message: 'Location must be at least 2 characters.' }),
@@ -60,6 +59,11 @@ export function AiParkingLocator() {
       preferences: 'Covered, EV Charging',
     },
   });
+  
+  const onAction = (formData: FormData) => {
+    const data = Object.fromEntries(formData.entries());
+    formAction(data as FormSchema);
+  };
 
   return (
     <div className="p-4 border-b">
@@ -68,7 +72,7 @@ export function AiParkingLocator() {
         AI Parking Locator
       </h2>
       <Form {...form}>
-        <form action={formAction} className="space-y-4">
+        <form action={onAction} className="space-y-4">
           <FormField
             control={form.control}
             name="location"
