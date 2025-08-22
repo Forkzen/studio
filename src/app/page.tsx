@@ -34,7 +34,7 @@ export default function Home() {
 
   return (
     <APIProvider apiKey={apiKey}>
-      <ResizablePanelGroup direction="horizontal" className="w-full h-[calc(100vh-3.5rem)]">
+      <ResizablePanelGroup direction="horizontal" className="w-full h-[calc(100vh-3.5rem)] overflow-hidden">
         <ResizablePanel defaultSize={30} minSize={25} maxSize={40}>
           <div className="flex flex-col h-full">
             <AiParkingLocator />
@@ -46,12 +46,14 @@ export default function Home() {
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={70} className="flex items-center justify-center bg-muted/30">
-          {selectedSpace ? (
-            <ParkingMap spaces={parkingSpaces} selectedSpace={selectedSpace} onSelectSpace={setSelectedSpace} />
-          ) : (
-            <ParkingAnimation />
-          )}
+        <ResizablePanel defaultSize={70}>
+          <div className="flex items-center justify-center h-full bg-muted/30">
+            {selectedSpace ? (
+              <ParkingMap spaces={parkingSpaces} selectedSpace={selectedSpace} onSelectSpace={setSelectedSpace} />
+            ) : (
+              <ParkingAnimation />
+            )}
+          </div>
         </ResizablePanel>
       </ResizablePanelGroup>
     </APIProvider>
