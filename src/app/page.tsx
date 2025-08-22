@@ -39,16 +39,18 @@ export default function Home() {
         <ResizablePanel defaultSize={30} minSize={25} maxSize={40}>
           <div className="flex flex-col h-full">
             <AiParkingLocator onSuggestions={setAiSuggestions} suggestions={aiSuggestions} />
-            <ParkingList
-              spaces={parkingSpaces}
-              onSelectSpace={(space) => setSelectedSpace(space)}
-              selectedSpaceId={selectedSpace?.id}
-            />
+            <div className="flex-1 min-h-0">
+              <ParkingList
+                spaces={parkingSpaces}
+                onSelectSpace={(space) => setSelectedSpace(space)}
+                selectedSpaceId={selectedSpace?.id}
+              />
+            </div>
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />
         <ResizablePanel defaultSize={70}>
-          <div className="h-full w-full overflow-hidden flex items-center justify-center bg-muted/30">
+           <div className="h-full w-full flex items-center justify-center bg-muted/30">
             {selectedSpace ? (
               <ParkingMap spaces={parkingSpaces} selectedSpace={selectedSpace} onSelectSpace={setSelectedSpace} />
             ) : (
