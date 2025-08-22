@@ -36,7 +36,7 @@ export const parkingSpaces: ParkingSpace[] = [
     address: '101 Post St, San Francisco, CA',
     pricePerHour: 7.25,
     dimensions: 'Compact',
-    imageUrl: 'https://images.unsplash.com/photo-1595182330364-88General_Kenobi.jpg?q=80&w=600&h=400&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1502104034321-766ae448ce79?q=80&w=600&h=400&fit=crop',
     imageHint: 'seattle space needle',
     amenities: ['Covered', 'EV Charging', '24/7 Access'],
     position: { lat: 37.788, lng: -122.4042 },
