@@ -50,11 +50,11 @@ export default function Home() {
         </ResizablePanel>
         <ResizableHandle withHandle />
         <ResizablePanel defaultSize={70}>
-           <div className="h-full w-full flex items-start justify-center bg-muted/30 pt-20">
+           <div className="h-full w-full flex items-center justify-center bg-muted/30">
             {selectedSpace ? (
               <ParkingMap spaces={parkingSpaces} selectedSpace={selectedSpace} onSelectSpace={setSelectedSpace} />
             ) : (
-              <div className="flex h-full w-full items-center justify-center">
+              <div className="flex h-full w-full items-start justify-center pt-20">
                 <ParkingAnimation />
               </div>
             )}
