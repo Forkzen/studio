@@ -20,8 +20,12 @@ export default function Home() {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-3.5rem)]">
         <div className="text-center p-4 rounded-lg bg-card border border-destructive">
-            <h2 className="text-xl font-semibold text-destructive-foreground">Configuration Error</h2>
-            <p className="text-destructive-foreground/80 mt-2">Google Maps API key is missing or invalid. <br /> Please add it to your <code className="font-mono bg-muted p-1 rounded-sm">.env.local</code> file.</p>
+            <h2 className="text-xl font-semibold text-destructive-foreground">Configuration Required</h2>
+            <p className="text-destructive-foreground/80 mt-2">
+              Please add your Google Maps API key to the <code className="font-mono bg-muted p-1 rounded-sm">.env</code> file to see the map.
+              <br />
+              Refer to the <code className="font-mono bg-muted p-1 rounded-sm">README.md</code> file for instructions.
+            </p>
         </div>
       </div>
     );
