@@ -16,6 +16,7 @@ const SuggestParkingLocationsInputSchema = z.object({
   time: z.string().describe('The desired time for parking (e.g., 2 PM, 5:30 PM).'),
   preferences: z
     .string()
+    .optional()
     .describe(
       'Parking preferences (e.g., covered, EV charging, close to entrance). Separate preferences with commas.'
     ),
@@ -51,7 +52,9 @@ const prompt = ai.definePrompt({
 
   Location: {{{location}}}
   Time: {{{time}}}
+  {{#if preferences}}
   Preferences: {{{preferences}}}
+  {{/if}}
 
   Consider these factors when making your suggestions:
   - Proximity to the desired location
