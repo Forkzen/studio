@@ -54,7 +54,7 @@ export default function Home() {
             {selectedSpace ? (
               <ParkingMap spaces={parkingSpaces} selectedSpace={selectedSpace} onSelectSpace={setSelectedSpace} />
             ) : (
-              <div className="flex h-full w-full items-start justify-center pt-20">
+              <div className="flex h-full w-full items-start justify-center pt-28">
                 <ParkingAnimation />
               </div>
             )}
