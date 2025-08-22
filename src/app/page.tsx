@@ -9,6 +9,7 @@ import { parkingSpaces as initialParkingSpaces } from '@/lib/placeholder-data';
 import type { ParkingSpace } from '@/lib/types';
 import { ParkingList } from '@/components/parking-list';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
+import { ParkingAnimation } from '@/components/parking-animation';
 
 export default function Home() {
   const [parkingSpaces] = useState<ParkingSpace[]>(initialParkingSpaces);
@@ -45,8 +46,12 @@ export default function Home() {
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={70}>
-          <ParkingMap spaces={parkingSpaces} selectedSpace={selectedSpace} onSelectSpace={setSelectedSpace} />
+        <ResizablePanel defaultSize={70} className="flex items-center justify-center bg-muted/30">
+          {selectedSpace ? (
+            <ParkingMap spaces={parkingSpaces} selectedSpace={selectedSpace} onSelectSpace={setSelectedSpace} />
+          ) : (
+            <ParkingAnimation />
+          )}
         </ResizablePanel>
       </ResizablePanelGroup>
     </APIProvider>
