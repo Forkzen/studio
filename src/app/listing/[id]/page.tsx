@@ -7,8 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Separator } from '@/components/ui/separator';
 import { CheckCircle, DollarSign, Maximize, MapPin, Zap, CalendarDays } from 'lucide-react';
+import React from 'react';
 
-export default function ListingDetailPage({ params }: { params: { id: string } }) {
+export default function ListingDetailPage({ params: paramsProp }: { params: { id: string } }) {
+  const params = React.use(paramsProp);
   const space = parkingSpaces.find(p => p.id === params.id);
 
   if (!space) {
