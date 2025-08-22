@@ -1,3 +1,50 @@
+"use client";
+
+import React, { useState } from 'react';
+import { APIProvider } from '@vis.gl/react-google-maps';
+
+import { AiParkingLocator } from '@/components/ai-parking-locator';
+import { ParkingMap } from '@/components/parking-map';
+import { parkingSpaces as initialParkingSpaces } from '@/lib/placeholder-data';
+import type { ParkingSpace } from '@/lib/types';
+import { ParkingList } from '@/components/parking-list';
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
+
 export default function Home() {
-  return <></>;
+  const [parkingSpaces] = useState<ParkingSpace[]>(initialParkingSpaces);
+  const [selectedSpace, setSelectedSpace] = useState<ParkingSpace | null>(null);
+
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+
+  if (!apiKey || apiKey === "YOUR_API_KEY_HERE") {
+    return (
+      <div className="flex items-center justify-center h-[calc(100vh-3.5rem)]">
+        <div className="text-center p-4 rounded-lg bg-card border border-destructive">
+            <h2 className="text-xl font-semibold text-destructive-foreground">Configuration Error</h2>
+            <p className="text-destructive-foreground/80 mt-2">Google Maps API key is missing or invalid. <br /> Please add it to your <code className="font-mono bg-muted p-1 rounded-sm">.env.local</code> file.</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <APIProvider apiKey={apiKey}>
+      <ResizablePanelGroup direction="horizontal" className="w-full h-[calc(100vh-3.5rem)]">
+        <ResizablePanel defaultSize={30} minSize={25} maxSize={40}>
+          <div className="flex flex-col h-full">
+            <AiParkingLocator />
+            <ParkingList
+              spaces={parkingSpaces}
+              onSelectSpace={(space) => setSelectedSpace(space)}
+              selectedSpaceId={selectedSpace?.id}
+            />
+          </div>
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel defaultSize={70}>
+          <ParkingMap spaces={parkingSpaces} selectedSpace={selectedSpace} onSelectSpace={setSelectedSpace} />
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </APIProvider>
+  );
 }
